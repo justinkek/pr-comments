@@ -17,8 +17,16 @@ acting on it.
   anchor, what the thread asks for, and one recommendation of four: fix it,
   reply and wait, answer it, or leave it.
 
-It never fetches a thread, posts a reply or resolves anything itself. It sets
-out how to do those, and the session does them.
+## The skill
+
+`/pr-comments-review-comments` lists the unresolved threads on a pull request,
+labelled and with a recommendation each, then works through them one at a
+time, asking before each change. It takes a pull request, or the one for the
+current branch.
+
+The listing is one read-only GraphQL call, because the REST API does not say
+whether a thread is resolved. Nothing is written to the pull request without
+being asked for.
 
 ## Settings
 
@@ -34,7 +42,7 @@ Change it with `/pr-comments-settings`.
 | --- | --- |
 | A session starts | about 700 |
 | Every prompt | 0 |
-| The skills listed in the menu, every session | about 90 |
+| The skills listed in the menu, every session | about 115 |
 
 It calls no model.
 

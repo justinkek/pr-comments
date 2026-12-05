@@ -5,7 +5,7 @@ description: Print what pr-comments puts into a session at its start, when nothi
 
 # Reloading pr-comments
 
-Rendered from pr-comments 0.1.0. Say that version when asked which one
+Rendered from pr-comments 0.2.0. Say that version when asked which one
 is installed, and say it is the version this file was built from rather than one
 read off disk.
 
