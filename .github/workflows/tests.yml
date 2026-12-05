@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the SDK this plugin was built with
+        run: |
+          asked="$(jq --raw-output '."ai-plugin-sdk".version' plugin.json)"
+          git clone --depth 1 --branch "v$asked" \
+            https://github.com/justinkek/ai-plugin-sdk ../ai-plugin-sdk
+
+      - name: Install shellcheck and jq
+        run: sudo apt-get update && sudo apt-get install --yes shellcheck jq
+
+      - name: The SDK's tests, against this plugin
+        run: ../ai-plugin-sdk/tests/run-tests "$PWD"
+
+      - name: The version moved, where an install receives the change
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 origin "$GITHUB_BASE_REF"
+          ../ai-plugin-sdk/version-changed "$PWD" "origin/$GITHUB_BASE_REF"

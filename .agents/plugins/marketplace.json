@@ -1,0 +1,16 @@
+{
+	"name": "pr-comments",
+	"interface": {
+		"displayName": "pr-comments",
+		"shortDescription": "One way to read a review comment, and one recommendation per thread."
+	},
+	"plugins": [
+		{
+			"name": "pr-comments",
+			"source": {
+				"source": "local",
+				"path": "./distributions/codex"
+			}
+		}
+	]
+}

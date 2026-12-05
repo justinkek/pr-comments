@@ -1,0 +1,15 @@
+{
+	"name": "pr-comments",
+	"description": "One way to read a review comment, and one recommendation per thread.",
+	"owner": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"plugins": [
+		{
+			"name": "pr-comments",
+			"source": "./distributions/claude",
+			"description": "One way to read a review comment, and one recommendation per thread."
+		}
+	]
+}

@@ -1,0 +1,29 @@
+{
+	"name": "pr-comments",
+	"version": "0.1.0",
+	"description": "One way to read a review comment, and one recommendation per thread.",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"license": "MIT",
+	"repository": "justinkek/pr-comments",
+	"ai-plugin-sdk": {
+		"version": "0.12.0"
+	},
+	"ships": [
+		"rules"
+	],
+	"hooks": {
+		"session_start": [
+			"load-rules.sh"
+		]
+	},
+	"settings": {
+		"ANSWER_THREADS": {
+			"kind": "switch",
+			"default": "on",
+			"says": "whether to write the reply in the thread and resolve it"
+		}
+	}
+}
