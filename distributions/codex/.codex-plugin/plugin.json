@@ -1,0 +1,10 @@
+{
+	"name": "pr-comments",
+	"version": "0.1.0",
+	"description": "One way to read a review comment, and one recommendation per thread.",
+	"hooks": "./hooks/hooks.json",
+	"interface": {
+		"displayName": null,
+		"shortDescription": "One way to read a review comment, and one recommendation per thread."
+	}
+}

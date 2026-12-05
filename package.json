@@ -1,0 +1,19 @@
+{
+	"name": "pr-comments",
+	"version": "0.1.0",
+	"description": "One way to read a review comment, and one recommendation per thread.",
+	"displayName": "pr-comments",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"license": "MIT",
+	"pi": {
+		"extensions": [
+			"./distributions/pi/src/index.ts"
+		],
+		"skills": [
+			"./distributions/pi/skills"
+		]
+	}
+}
