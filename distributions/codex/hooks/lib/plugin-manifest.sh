@@ -13,7 +13,7 @@ plugin_setting_default() {
     UPDATE_CHECK) printf '%s' 'on' ;;
     UPDATE_CHECK_DAYS) printf '%s' '1' ;;
     VERSION_SOURCE) printf '%s' 'https://raw.githubusercontent.com/justinkek/pr-comments/main/package.json' ;;
-    ANSWER_THREADS) printf '%s' 'on' ;;
+    ANSWER_THREADS) printf '%s' 'off' ;;
   esac
 }
 

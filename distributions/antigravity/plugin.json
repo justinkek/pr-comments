@@ -1,6 +1,6 @@
 {
 	"name": "pr-comments",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "One way to read a review comment, and one recommendation per thread.",
 	"author": {
 		"name": "Justin Kek",
@@ -9,7 +9,7 @@
 	"license": "MIT",
 	"repository": "justinkek/pr-comments",
 	"ai-plugin-sdk": {
-		"version": "0.12.0"
+		"version": "0.15.1"
 	},
 	"ships": [
 		"rules"
@@ -22,8 +22,8 @@
 	"settings": {
 		"ANSWER_THREADS": {
 			"kind": "switch",
-			"default": "on",
-			"says": "whether to write the reply in the thread and resolve it"
+			"default": "off",
+			"says": "whether to write the reply in the thread and resolve it once a thread's work is approved and done"
 		}
 	}
 }

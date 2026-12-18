@@ -5,7 +5,7 @@ description: Print what pr-comments puts into a session at its start, when nothi
 
 # Reloading pr-comments
 
-Rendered from pr-comments 0.2.0. Say that version when asked which one
+Rendered from pr-comments 0.3.0. Say that version when asked which one
 is installed, and say it is the version this file was built from rather than one
 read off disk.
 
@@ -26,8 +26,9 @@ anything pr-comments printed earlier in this session.
 # Working through review comments
 
 Read only the unresolved inline threads, the ones anchored to a line and
-carrying a resolved state. A top-level review summary has no such state and is
-not one of these.
+carrying a resolved state. A top-level review summary or a comment in the
+conversation has no such state and is not one of these. A resolved thread is
+never shown. A thread is read whoever wrote it, a bot included.
 
 Read the whole thread, not its first comment. A later reply answers, narrows or
 withdraws what the first one asked for, and the thread's latest state is what
@@ -54,8 +55,18 @@ does, whether or not the person who wrote it did:
 
 The decoration is `blocking`, `non-blocking` or `if-minor`, and it says whether
 the pull request can merge with the thread open. A `note` is always
-non-blocking. Where the reviewer wrote no decoration, read one from the thread
-rather than treating it as blocking.
+non-blocking.
+
+- Where the thread states how much it matters, in a decoration or in words such
+  as "nit:", "non-blocking" or "must fix", keep that. A later reply in the
+  thread may have lowered or raised it, and the latest one counts.
+- Where it states nothing, read it from what the thread asks for rather than
+  treating it as blocking.
+- A `question` whose answer would force a change before the merge is
+  `blocking`. One asked out of curiosity is `non-blocking`.
+
+The same thread gets the same label each time it is read. Where two labels fit,
+take the one higher in the table.
 
 ## One recommendation per thread
 
@@ -84,11 +95,29 @@ off because the thread looks obvious.
 ## Threads that share a root cause
 
 Threads with one root cause and one fix are one group, worked together under
-one decision and one commit. Say what the group is before asking.
+one decision and one commit. Name the group and list its threads by number
+before asking. Once its changes are made, suggest the one commit and wait for
+the person to confirm before moving on.
+
+## Before a fix
+
+A thread you are about to fix is a defect that reached review. Once the person
+has said to go ahead, and before changing anything, write four lines:
+
+```
+problem: <the likely root cause, not the symptom the comment points at>
+fix: <the change>
+earlier: <how it could have been caught before review>
+prevention: <what would keep it from coming back>
+```
+
+Then make the change. Where something only the person can answer stands in the
+way, ask the one question that unblocks it and nothing more. A group gets the
+four lines once. A thread the person skipped gets none: it was not a defect.
 
 ## Writing the reply
 
-- Reply in the thread and resolve it once the work it asked for is done. One reply, stating what you did or why you did not, and nothing else: no restating the comment, no thanks, no summary of the change. A thread you did not act on stays open, with your reason in it.
+- Write no reply in the thread and resolve nothing, even where the work is done. Give your recommendation, make the changes the person approves, and leave every thread as it is: the person resolves it from its link.
 
 ## Note
 

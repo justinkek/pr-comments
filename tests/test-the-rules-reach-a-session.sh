@@ -42,13 +42,44 @@ assert "the recommendation line is shown, not described" "$?" "a reader has no f
 printf '%s' "$rules" | grep --quiet --fixed-strings 'fix it, reply and wait, answer it, or'
 assert "and it names the four recommendations" "$?" "a recommendation could be anything"
 
+printf '\nTest group: a thread is read the same way each time\n'
+
+for words in 'bot included' '"nit:", "non-blocking" or "must fix"' 'would force a change before the merge' 'take the one higher in the table' 'the latest one counts'; do
+  printf '%s' "$rules" | grep --quiet --fixed-strings "$words"
+  assert "the rules say: $words" "$?" "two readings of one thread can differ"
+done
+
+printf '\nTest group: a fix is explained before it is made\n'
+
+for line in 'problem: ' 'fix: ' 'earlier: ' 'prevention: '; do
+  printf '%s' "$rules" | grep --quiet "^$line"
+  assert "the $line line is shown" "$?" "a fix is made with no cause given"
+done
+
+printf '%s' "$rules" | grep --quiet --fixed-strings 'ask the one question that unblocks it'
+assert "a blocked fix asks one question" "$?" "a blocked fix guesses"
+
+printf '%s' "$rules" | grep --quiet --fixed-strings 'suggest the one commit and wait'
+assert "a group ends in one commit the person confirms" "$?" "a group is committed unasked"
+
 printf '\nTest group: ANSWER_THREADS decides whether a thread is answered\n'
+
+printf '%s' "$rules" | grep --quiet --fixed-strings 'Write no reply in the thread'
+assert "with nothing set, no thread is answered or resolved" "$?" "an install writes to a pull request nobody asked it to"
+
+printf '%s' "$rules" | grep --quiet --invert-match --fixed-strings 'Reply in the thread'
+assert "and the reply is not asked for" "$?" "a session is told both"
+
+printf '%s' "$rules" | grep --quiet --fixed-strings 'the person resolves it from its link'
+assert "and it says who resolves a thread" "$?" "nobody is told the thread stays open"
 
 on="$(PR_COMMENTS_ANSWER_THREADS=on said on)"
 off="$(PR_COMMENTS_ANSWER_THREADS=off said off)"
 
 printf '%s' "$on" | grep --quiet --fixed-strings 'Reply in the thread'
-assert "on asks for the reply" "$?" "the default does nothing"
+assert "on asks for the reply" "$?" "turning it on changed nothing"
+printf '%s' "$on" | grep --quiet --fixed-strings 'once the person has said to go ahead on that thread'
+assert "and only for a thread the person approved" "$?" "a reply is written unasked"
 
 printf '%s' "$on" | grep --quiet --invert-match --fixed-strings 'Write no reply in the thread'
 assert "and drops the other one" "$?" "a session is told both"
