@@ -13,7 +13,7 @@ Start the watcher once, in the background, right after the pull request is opene
 bash <scripts folder>/pr-watch <pull request URL or number>
 ```
 
-The rules this plugin prints at the start of a session name the scripts folder, as `<folder>/pr-watch`. Where they are not in the session, run `/pr-comments-reload` to print them again. Run it as a background command, or through whatever the client offers for a long-running process that sends its output lines back to you, and keep going with other work. One watch per pull request: a second one says so and exits.
+The rules this plugin prints at the start of a session name the scripts folder, as `<folder>/pr-watch`. Where they are not in the session, run `/pr-watcher-reload` to print them again. Run it as a background command, or through whatever the client offers for a long-running process that sends its output lines back to you, and keep going with other work. One watch per pull request: a second one says so and exits.
 
 It listens with `gh event listen`, and reads the pull request again after each event and every five minutes. Where `gh` cannot listen, it says so and reads the pull request every minute instead. Comments already on the pull request when it starts are not reported; `--since <ISO 8601 UTC time>` reports those written after that time too.
 
@@ -21,7 +21,7 @@ It listens with `gh event listen`, and reads the pull request again after each e
 
 | The line says | Do |
 | --- | --- |
-| `comment`, `inline comment` or `review (...) by @name` | Read it with `gh api` or `/pr-comments-review-comments`. Answer it, or tell the user what it asks. Make the fix if it is clear, commit and push. |
+| `comment`, `inline comment` or `review (...) by @name` | Read it with `gh api` or `/pr-watcher-review-comments`. Answer it, or tell the user what it asks. Make the fix if it is clear, commit and push. |
 | `checks failed` | Read the failed logs with `gh run view --log-failed`, fix them on the branch, commit and push. Where you have no fix left, tell the user and stop. |
 | `all N checks passed` | Nothing. |
 | `conflicts with <base>` | `git fetch origin`, `git merge origin/<base>`, resolve the conflicts, run the tests, push. |

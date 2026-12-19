@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
-built="${PR_COMMENTS_BUILT:?run this through tests/run-tests}"
+built="${PR_WATCHER_BUILT:?run this through tests/run-tests}"
 hook="$built/claude/hooks/load-rules.sh"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-export PR_COMMENTS_HOME="$work/home"
+export PR_WATCHER_HOME="$work/home"
 
 pass=0
 fail=0
@@ -73,12 +73,12 @@ assert "and only once the person approved that thread" "$?" "an install writes t
 printf '%s' "$rules" | grep --quiet --invert-match --fixed-strings 'Write no reply in the thread'
 assert "and it is not also told to stay silent" "$?" "a session is told both"
 
-off_rules="$(PR_COMMENTS_ANSWER_THREADS=off said default-off)"
+off_rules="$(PR_WATCHER_ANSWER_THREADS=off said default-off)"
 printf '%s' "$off_rules" | grep --quiet --fixed-strings 'the person resolves it from its link'
 assert "turned off, it says who resolves a thread" "$?" "nobody is told the thread stays open"
 
-on="$(PR_COMMENTS_ANSWER_THREADS=on said on)"
-off="$(PR_COMMENTS_ANSWER_THREADS=off said off)"
+on="$(PR_WATCHER_ANSWER_THREADS=on said on)"
+off="$(PR_WATCHER_ANSWER_THREADS=off said off)"
 
 printf '%s' "$on" | grep --quiet --fixed-strings 'Reply in the thread'
 assert "on asks for the reply" "$?" "turning it on changed nothing"

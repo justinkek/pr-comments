@@ -1,4 +1,4 @@
-# pr-comments for Claude Code, in the cloud
+# pr-watcher for Claude Code, in the cloud
 
 (audience: humans)
 
@@ -18,10 +18,10 @@ A cloud session resolves no marketplace, so the marketplace install does not wor
 2. Ask the agent to run the "Cloud Session Install Script" (see below).
 3. The hooks take effect from your next message. Session start has passed, so ask the agent to run the session start hook against this one:
 
-        printf '{}' | /opt/pr-comments/distributions/claude-code-cloud/hooks/load-rules.sh
+        printf '{}' | /opt/pr-watcher/distributions/claude-code-cloud/hooks/load-rules.sh
 
-4. The skills are on disk as soon as the script finishes, and an agent follows one by reading it at `/opt/pr-comments/distributions/claude-code-cloud/skills/<name>/SKILL.md`. Nothing waits on the menu.
-5. Run `/reload-skills` when you want them listed in the menu, as `/pr-comments-settings`, `/pr-comments-update` and the rest. Each skill carries the plugin's name, so a second plugin built the same way never overwrites it. `/reload-plugins` does not work over a remote connection, and this install method adds no plugin.
+4. The skills are on disk as soon as the script finishes, and an agent follows one by reading it at `/opt/pr-watcher/distributions/claude-code-cloud/skills/<name>/SKILL.md`. Nothing waits on the menu.
+5. Run `/reload-skills` when you want them listed in the menu, as `/pr-watcher-settings`, `/pr-watcher-update` and the rest. Each skill carries the plugin's name, so a second plugin built the same way never overwrites it. `/reload-plugins` does not work over a remote connection, and this install method adds no plugin.
 
 The container takes all of it away when the session ends.
 
@@ -31,38 +31,38 @@ Paste this once.
 
 ```bash
 #!/bin/bash
-if git clone --depth 1 https://github.com/justinkek/pr-comments /opt/pr-comments.new; then
-	rm -rf /opt/pr-comments
-	mv /opt/pr-comments.new /opt/pr-comments
+if git clone --depth 1 https://github.com/justinkek/pr-watcher /opt/pr-watcher.new; then
+	rm -rf /opt/pr-watcher
+	mv /opt/pr-watcher.new /opt/pr-watcher
 else
-	echo "pr-comments: the clone failed, keeping whatever was already there" >&2
-	rm -rf /opt/pr-comments.new
+	echo "pr-watcher: the clone failed, keeping whatever was already there" >&2
+	rm -rf /opt/pr-watcher.new
 fi
-/opt/pr-comments/distributions/claude-code-cloud/install.sh || true
+/opt/pr-watcher/distributions/claude-code-cloud/install.sh || true
 ```
 
 ## Updating
 
 Installed by the Cloud Session Install Script from
-🔗 [the install instructions](https://github.com/justinkek/pr-comments/blob/main/INSTALL.md), where the checkout lives at
-`/opt/pr-comments` inside the container.
+🔗 [the install instructions](https://github.com/justinkek/pr-watcher/blob/main/INSTALL.md), where the checkout lives at
+`/opt/pr-watcher` inside the container.
 
 For every session, edit anything in the Setup script field of your cloud
 environment. The edit rebuilds the environment, which runs the script again and
 pulls the latest release. An untouched environment rebuilds about weekly on its
 own, so it follows releases either way.
 
-For the current session, run `/pr-comments-update`, or ask the agent to
-update pr-comments.
+For the current session, run `/pr-watcher-update`, or ask the agent to
+update pr-watcher.
 
 (audience: agents) Run the refresh script. Pulling the checkout on its own is not an update.
 
-    printf '{}' | /opt/pr-comments/distributions/claude-code-cloud/refresh.sh
+    printf '{}' | /opt/pr-watcher/distributions/claude-code-cloud/refresh.sh
 
 (audience: agents) Then run the session start hook again, since the copy in the
 menu is the one loaded before the update:
 
-    printf '{}' | /opt/pr-comments/distributions/claude-code-cloud/hooks/load-rules.sh
+    printf '{}' | /opt/pr-watcher/distributions/claude-code-cloud/hooks/load-rules.sh
 
 Run `/reload-skills` when you want the menu to list the new copy. The skills on
 disk are already the new ones, and an agent reads them there.
@@ -72,7 +72,7 @@ disk are already the new ones, and an agent reads them there.
 Install a branch or a tag in place of the released version by naming it on the
 clone in the install script:
 
-    git clone --depth 1 --branch <branch-or-tag> https://github.com/justinkek/pr-comments /opt/pr-comments.new
+    git clone --depth 1 --branch <branch-or-tag> https://github.com/justinkek/pr-watcher /opt/pr-watcher.new
 
 To go back to the released version, put the line back as it is written above.
 A new session rebuilds the container, so nothing is left of the branch once the

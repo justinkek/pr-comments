@@ -11,7 +11,7 @@ type ExtensionAPI = { on: (event: string, handler: (event: any, ctx: any) => any
 const registered: Record<string, string[]> = {"SessionStart":["load-rules.sh","mark-session-started.sh"],"UserPromptSubmit":["note-a-new-version.sh","print-session-start-if-missed.sh","replay-notes.sh"]};
 
 const hooks = join(dirname(fileURLToPath(import.meta.url)), "..", "hooks");
-const notes = mkdtempSync(join(tmpdir(), "pr-comments-notes-"));
+const notes = mkdtempSync(join(tmpdir(), "pr-watcher-notes-"));
 const session = "pi";
 let started = false;
 
@@ -19,7 +19,7 @@ function spawnHook(script: string, payload: Record<string, unknown>): string {
 	try {
 		return execFileSync("bash", [join(hooks, "unless-paused.sh"), join(hooks, script)], {
 			input: JSON.stringify({ session_id: session, ...payload }),
-			env: { ...process.env, PR_COMMENTS_STOP_NOTE_DIRECTORY: notes },
+			env: { ...process.env, PR_WATCHER_STOP_NOTE_DIRECTORY: notes },
 			encoding: "utf8",
 		}).trim();
 	} catch {
@@ -89,14 +89,14 @@ function decided(event: any, ctx: any): { decision: string; reason: string } | u
 			encoding: "utf8",
 		}).trim();
 	} catch {
-		return { decision: "deny", reason: "pr-comments could not read what its hooks decided." };
+		return { decision: "deny", reason: "pr-watcher could not read what its hooks decided." };
 	}
 	if (!strongest) return undefined;
 	try {
 		const said = JSON.parse(strongest)?.hookSpecificOutput ?? {};
 		return { decision: said.permissionDecision ?? "deny", reason: said.permissionDecisionReason ?? "" };
 	} catch {
-		return { decision: "deny", reason: "pr-comments could not read what its hooks decided." };
+		return { decision: "deny", reason: "pr-watcher could not read what its hooks decided." };
 	}
 }
 
@@ -115,14 +115,14 @@ export default function (pi: ExtensionAPI) {
 		const opening = started ? [] : ran("SessionStart", {});
 		started = true;
 		const content = [...opening, ...ran("UserPromptSubmit", {})].filter(Boolean).join("\n");
-		return content ? { message: { customType: "pr-comments", content, display: true } } : undefined;
+		return content ? { message: { customType: "pr-watcher", content, display: true } } : undefined;
 	});
 
 	pi.on("tool_call", async (event: any, ctx: any) => {
 		const answer = decided(event, ctx);
 		if (!answer || answer.decision === "allow") return undefined;
 		if (answer.decision === "ask" && ctx?.hasUI && ctx?.ui?.confirm) {
-			if (await ctx.ui.confirm("pr-comments", answer.reason)) return undefined;
+			if (await ctx.ui.confirm("pr-watcher", answer.reason)) return undefined;
 		}
 		return { block: true, reason: answer.reason };
 	});

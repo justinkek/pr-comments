@@ -19,7 +19,7 @@ after="$(installed_version)"
 
 "$folder/install.sh" >/dev/null 2>&1
 
-printf 'pr-comments %s replaces %s. Its skills are in place from your next message.\n' \
+printf 'pr-watcher %s replaces %s. Its skills are in place from your next message.\n' \
   "$after" "$before"
 
 exit 0

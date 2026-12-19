@@ -1,4 +1,4 @@
-# pr-comments for Claude
+# pr-watcher for Claude
 
 (audience: humans)
 
@@ -6,15 +6,15 @@
 
 ### Claude Code, on your machine
 
-    claude plugin marketplace add justinkek/pr-comments
-    claude plugin install pr-comments@pr-comments
+    claude plugin marketplace add justinkek/pr-watcher
+    claude plugin install pr-watcher@pr-watcher
 
-(audience: agents) These two commands are for Claude Code and nothing else. In a Claude Code session, check whether `SKIP_PLUGIN_MARKETPLACE` is set first: if it is, the session is a cloud one, so say so and follow the cloud steps at 🔗 [distributions/claude-code-cloud](https://github.com/justinkek/pr-comments/tree/main/distributions/claude-code-cloud) instead.
+(audience: agents) These two commands are for Claude Code and nothing else. In a Claude Code session, check whether `SKIP_PLUGIN_MARKETPLACE` is set first: if it is, the session is a cloud one, so say so and follow the cloud steps at 🔗 [distributions/claude-code-cloud](https://github.com/justinkek/pr-watcher/tree/main/distributions/claude-code-cloud) instead.
 
 ### ZCode
 
 Open Settings, then Plugin Management, then Discover, and add
-`justinkek/pr-comments` with the `+` button. It installs the same plugin
+`justinkek/pr-watcher` with the `+` button. It installs the same plugin
 as Claude Code does.
 
 The hooks load when a session starts, so the session you installed from does
@@ -31,7 +31,7 @@ click. Print these steps for them and stop.
 ### Claude Chat
 
 Open the plus menu beside the message box, then Plugins, then Browse plugins,
-and install pr-comments. Its skills appear under the plugin's own entry
+and install pr-watcher. Its skills appear under the plugin's own entry
 in that menu.
 
 No hook runs in Chat, so nothing the plugin would print at session start
@@ -48,7 +48,7 @@ click. Print these steps for them and stop.
 ### Claude Cowork
 
 Open the plus menu beside the message box, then Plugins, then Browse plugins,
-and install pr-comments. Its skills appear under the plugin's own entry
+and install pr-watcher. Its skills appear under the plugin's own entry
 in that menu.
 
 The hooks run here, so a conversation started after the install gets what the
@@ -65,8 +65,8 @@ click. Print these steps for them and stop.
 
 ### Claude Code, on your machine
 
-    claude plugin marketplace update pr-comments
-    claude plugin update pr-comments@pr-comments
+    claude plugin marketplace update pr-watcher
+    claude plugin update pr-watcher@pr-watcher
 
 Load the new copy into a session already running by restarting it or running
 `/reload-plugins`.
@@ -74,7 +74,7 @@ Load the new copy into a session already running by restarting it or running
 If the version does not move, the marketplace snapshot is stale: the first of
 the two commands failed or was skipped.
 
-Your settings are in `~/.pr-comments` and no install touches them.
+Your settings are in `~/.pr-watcher` and no install touches them.
 
 ### ZCode
 
@@ -82,7 +82,7 @@ Update it under Settings, Plugin Management, where it was added. The bundled
 command line cannot install or update a plugin, so the only way in is the
 window.
 
-Your settings are in `~/.pr-comments` and no update touches them.
+Your settings are in `~/.pr-watcher` and no update touches them.
 
 ### Claude Chat
 
@@ -98,15 +98,15 @@ Open the plus menu, then Plugins, then Manage plugins, and update it there.
 
 Install a branch or a tag in place of the released version:
 
-    claude plugin marketplace remove pr-comments
-    claude plugin marketplace add justinkek/pr-comments@<branch-or-tag>
-    claude plugin install pr-comments@pr-comments
+    claude plugin marketplace remove pr-watcher
+    claude plugin marketplace add justinkek/pr-watcher@<branch-or-tag>
+    claude plugin install pr-watcher@pr-watcher
 
 Start a new session. To go back to the released version, run the same three
 commands with the `@<branch-or-tag>` left off the second one.
 
-The `@` part takes a branch, a tag or a commit, so `@pr-comments--v<version>`
-installs that exact release. Your settings live in `~/.pr-comments` and the removal
+The `@` part takes a branch, a tag or a commit, so `@pr-watcher--v<version>`
+installs that exact release. Your settings live in `~/.pr-watcher` and the removal
 does not touch them.
 
 (audience: agents) The three commands are the whole thing. Do not clone the
@@ -117,9 +117,9 @@ and added back pointing at the branch.
 
 ### Claude Code, on your machine
 
-    claude plugin uninstall pr-comments@pr-comments
-    claude plugin marketplace remove pr-comments
-    rm -rf ~/.pr-comments
+    claude plugin uninstall pr-watcher@pr-watcher
+    claude plugin marketplace remove pr-watcher
+    rm -rf ~/.pr-watcher
 
 The last of the three takes the settings and the state with it, so nothing is
 left.
@@ -128,7 +128,7 @@ left.
 
 Remove it under Settings, Plugin Management, where it was added.
 
-    rm -rf ~/.pr-comments
+    rm -rf ~/.pr-watcher
 
 That takes the settings and the state with it, so nothing is left.
 
@@ -136,13 +136,13 @@ That takes the settings and the state with it, so nothing is left.
 
 Open the plus menu, then Plugins, then Manage plugins, and remove it there.
 
-Nothing here writes `~/.pr-comments`, so the removal leaves nothing behind.
+Nothing here writes `~/.pr-watcher`, so the removal leaves nothing behind.
 
 ### Claude Cowork
 
 Open the plus menu, then Plugins, then Manage plugins, and remove it there.
 
-`~/.pr-comments` is inside the session's container, which is discarded when
+`~/.pr-watcher` is inside the session's container, which is discarded when
 the session ends, so nothing is left after that.
 
 ## Note

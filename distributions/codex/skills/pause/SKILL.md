@@ -1,9 +1,9 @@
 ---
 name: pause
-description: Stop pr-comments printing anything in this conversation
+description: Stop pr-watcher printing anything in this conversation
 ---
 
-# Pausing pr-comments here
+# Pausing pr-watcher here
 
 Running this skill is the go-ahead for the one command below, and for nothing
 else.
@@ -17,11 +17,11 @@ later one, is untouched.
 Nothing is uninstalled and no setting changes. What was already printed into
 this conversation stays in it; say so.
 
-Tell them `/pr-comments-resume` turns it back on.
+Tell them `/pr-watcher-resume` turns it back on.
 
 ## Note
 
-Rendered from pr-comments 0.5.1. Say that version when asked which one is
+Rendered from pr-watcher 0.6.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

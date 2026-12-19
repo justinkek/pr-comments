@@ -1,8 +1,8 @@
 {
-	"name": "pr-comments",
-	"version": "0.5.1",
+	"name": "pr-watcher",
+	"version": "0.6.0",
 	"description": "One way to read a review comment, one recommendation per thread, and a watch on a pull request.",
-	"displayName": "pr-comments",
+	"displayName": "pr-watcher",
 	"author": {
 		"name": "Justin Kek",
 		"email": "justinkekjq@gmail.com"

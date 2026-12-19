@@ -1,11 +1,11 @@
 ---
 name: reload
-description: Print what pr-comments puts into a session at its start, when nothing printed it
+description: Print what pr-watcher puts into a session at its start, when nothing printed it
 ---
 
-# Reloading pr-comments
+# Reloading pr-watcher
 
-Rendered from pr-comments 0.5.1. Say that version when asked which one
+Rendered from pr-watcher 0.6.0. Say that version when asked which one
 is installed, and say it is the version this file was built from rather than one
 read off disk.
 
@@ -42,7 +42,7 @@ a shell cannot read that variable, so find the file and run it:
 ### Claude Chat
 
 Skills under `/mnt/skills/plugins/`, no plugin directory, and no
-`~/.pr-comments` written by anything but you. No hook runs, so nothing
+`~/.pr-watcher` written by anything but you. No hook runs, so nothing
 reads a settings file, and what a session start hook would print only arrives
 when the reload skill prints it.
 
@@ -54,7 +54,7 @@ style.
 
 ### Claude Cowork
 
-A plugin directory under `~/.claude/plugins`, with `~/.pr-comments/state`
+A plugin directory under `~/.claude/plugins`, with `~/.pr-watcher/state`
 written this session. Every hook runs, and the container is discarded when the
 session ends.
 
@@ -68,7 +68,7 @@ with the script the plugin carries:
 ## What a session is given, with every setting at its default
 
 Where the steps above cannot be followed, follow this instead. It replaces
-anything pr-comments printed earlier in this session.
+anything pr-watcher printed earlier in this session.
 
 # Working through review comments
 
@@ -165,11 +165,11 @@ four lines once. A thread the person skipped gets none: it was not a defect.
 ## Writing the reply
 
 - Reply in the thread and resolve it once the person has said to go ahead on that thread and the work it asked for is done. One reply, stating what you did or why you did not, and nothing else: no restating the comment, no thanks, no summary of the change. A thread you did not act on stays open, with your reason in it.
-- Start any reply you do write with `[agent] `. You write as the person's account, and `/pr-comments-watch-pull-request` skips what starts with that marker.
+- Start any reply you do write with `[agent] `. You write as the person's account, and `/pr-watcher-watch-pull-request` skips what starts with that marker.
 
 ## Watching the pull request
 
-After opening a pull request, run `/pr-comments-watch-pull-request`. Its script is `${CLAUDE_PLUGIN_ROOT}/scripts/pr-watch`.
+After opening a pull request, run `/pr-watcher-watch-pull-request`. Its script is `${CLAUDE_PLUGIN_ROOT}/scripts/pr-watch`.
 
 ## Note
 

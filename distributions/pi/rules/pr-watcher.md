@@ -94,8 +94,8 @@ four lines once. A thread the person skipped gets none: it was not a defect.
 
 - Reply in the thread and resolve it once the person has said to go ahead on that thread and the work it asked for is done. One reply, stating what you did or why you did not, and nothing else: no restating the comment, no thanks, no summary of the change. A thread you did not act on stays open, with your reason in it. {answer-threads=on}
 - Write no reply in the thread and resolve nothing, even where the work is done. Give your recommendation, make the changes the person approves, and leave every thread as it is: the person resolves it from its link. {answer-threads=off}
-- Start any reply you do write with `[agent] `. You write as the person's account, and `/pr-comments-watch-pull-request` skips what starts with that marker. {answer-threads=on}
+- Start any reply you do write with `[agent] `. You write as the person's account, and `/pr-watcher-watch-pull-request` skips what starts with that marker. {answer-threads=on}
 
 ## Watching the pull request
 
-After opening a pull request, run `/pr-comments-watch-pull-request`. Its script is `{scripts}/pr-watch`.
+After opening a pull request, run `/pr-watcher-watch-pull-request`. Its script is `{scripts}/pr-watch`.

@@ -1,14 +1,14 @@
 ---
 name: resume
-description: Let pr-comments print again in this conversation
+description: Let pr-watcher print again in this conversation
 ---
 
-# Resuming pr-comments here
+# Resuming pr-watcher here
 
 Running this skill is the go-ahead for the one command below, and for nothing
 else.
 
-    bash "$HOME/.gemini/config/plugins/pr-comments/pause.sh" resume
+    bash "$HOME/.gemini/config/plugins/pr-watcher/pause.sh" resume
 
 It takes effect in whichever conversation sends the next message. A
 conversation that was never paused is unchanged.
@@ -18,7 +18,7 @@ to be given it again.
 
 ## Note
 
-Rendered from pr-comments 0.5.1. Say that version when asked which one is
+Rendered from pr-watcher 0.6.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

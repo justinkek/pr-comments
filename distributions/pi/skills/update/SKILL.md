@@ -1,9 +1,9 @@
 ---
 name: update
-description: Update pr-comments to the latest version
+description: Update pr-watcher to the latest version
 ---
 
-# Updating pr-comments
+# Updating pr-watcher
 
 Running this skill is the go-ahead. Update, then say which version was
 installed and which one is now.
@@ -23,11 +23,11 @@ If it was already the latest, say so and change nothing.
 
 ## The steps for this install
 
-    pi update git:github.com/justinkek/pr-comments
+    pi update git:github.com/justinkek/pr-watcher
 
 ## Note
 
-Rendered from pr-comments 0.5.1. Say that version when asked which one is
+Rendered from pr-watcher 0.6.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

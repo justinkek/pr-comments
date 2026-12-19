@@ -1,4 +1,4 @@
-# Installing pr-comments
+# Installing pr-watcher
 
 (audience: humans)
 

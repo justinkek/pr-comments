@@ -3,16 +3,16 @@
 
 # The plugin these libraries were built for. Nothing else here names it.
 
-PLUGIN_NAME='pr-comments'
-PLUGIN_PREFIX='PR_COMMENTS'
-PLUGIN_DISPLAY_NAME='pr-comments'
+PLUGIN_NAME='pr-watcher'
+PLUGIN_PREFIX='PR_WATCHER'
+PLUGIN_DISPLAY_NAME='pr-watcher'
 
 plugin_setting_default() {
   case "$1" in
     STOP_NOTE_DIRECTORY) printf '%s' '{state}/notes' ;;
     UPDATE_CHECK) printf '%s' 'on' ;;
     UPDATE_CHECK_DAYS) printf '%s' '1' ;;
-    VERSION_SOURCE) printf '%s' 'https://raw.githubusercontent.com/justinkek/pr-comments/main/package.json' ;;
+    VERSION_SOURCE) printf '%s' 'https://raw.githubusercontent.com/justinkek/pr-watcher/main/package.json' ;;
     ANSWER_THREADS) printf '%s' 'on' ;;
   esac
 }

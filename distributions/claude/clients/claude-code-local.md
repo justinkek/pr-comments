@@ -1,18 +1,18 @@
-# pr-comments for Claude Code, on your machine
+# pr-watcher for Claude Code, on your machine
 
 (audience: humans)
 
 ## Installing
 
-    claude plugin marketplace add justinkek/pr-comments
-    claude plugin install pr-comments@pr-comments
+    claude plugin marketplace add justinkek/pr-watcher
+    claude plugin install pr-watcher@pr-watcher
 
-(audience: agents) These two commands are for Claude Code and nothing else. In a Claude Code session, check whether `SKIP_PLUGIN_MARKETPLACE` is set first: if it is, the session is a cloud one, so say so and follow the cloud steps at 🔗 [distributions/claude-code-cloud](https://github.com/justinkek/pr-comments/tree/main/distributions/claude-code-cloud) instead.
+(audience: agents) These two commands are for Claude Code and nothing else. In a Claude Code session, check whether `SKIP_PLUGIN_MARKETPLACE` is set first: if it is, the session is a cloud one, so say so and follow the cloud steps at 🔗 [distributions/claude-code-cloud](https://github.com/justinkek/pr-watcher/tree/main/distributions/claude-code-cloud) instead.
 
 ## Updating
 
-    claude plugin marketplace update pr-comments
-    claude plugin update pr-comments@pr-comments
+    claude plugin marketplace update pr-watcher
+    claude plugin update pr-watcher@pr-watcher
 
 Load the new copy into a session already running by restarting it or running
 `/reload-plugins`.
@@ -20,21 +20,21 @@ Load the new copy into a session already running by restarting it or running
 If the version does not move, the marketplace snapshot is stale: the first of
 the two commands failed or was skipped.
 
-Your settings are in `~/.pr-comments` and no install touches them.
+Your settings are in `~/.pr-watcher` and no install touches them.
 
 ## Trying a branch
 
 Install a branch or a tag in place of the released version:
 
-    claude plugin marketplace remove pr-comments
-    claude plugin marketplace add justinkek/pr-comments@<branch-or-tag>
-    claude plugin install pr-comments@pr-comments
+    claude plugin marketplace remove pr-watcher
+    claude plugin marketplace add justinkek/pr-watcher@<branch-or-tag>
+    claude plugin install pr-watcher@pr-watcher
 
 Start a new session. To go back to the released version, run the same three
 commands with the `@<branch-or-tag>` left off the second one.
 
-The `@` part takes a branch, a tag or a commit, so `@pr-comments--v<version>`
-installs that exact release. Your settings live in `~/.pr-comments` and the removal
+The `@` part takes a branch, a tag or a commit, so `@pr-watcher--v<version>`
+installs that exact release. Your settings live in `~/.pr-watcher` and the removal
 does not touch them.
 
 (audience: agents) The three commands are the whole thing. Do not clone the
@@ -43,9 +43,9 @@ and added back pointing at the branch.
 
 ## Uninstalling
 
-    claude plugin uninstall pr-comments@pr-comments
-    claude plugin marketplace remove pr-comments
-    rm -rf ~/.pr-comments
+    claude plugin uninstall pr-watcher@pr-watcher
+    claude plugin marketplace remove pr-watcher
+    rm -rf ~/.pr-watcher
 
 The last of the three takes the settings and the state with it, so nothing is
 left.

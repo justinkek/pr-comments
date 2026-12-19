@@ -1,10 +1,10 @@
-# pr-comments for Pi
+# pr-watcher for Pi
 
 (audience: humans)
 
 ## Installing
 
-    pi install git:github.com/justinkek/pr-comments
+    pi install git:github.com/justinkek/pr-watcher
 
 The extension runs the plugin's hooks: the session start ones when the first
 turn of a session starts, the prompt ones on every turn after that, and the
@@ -12,13 +12,13 @@ stop ones when a turn ends.
 
 ## Updating
 
-    pi update git:github.com/justinkek/pr-comments
+    pi update git:github.com/justinkek/pr-watcher
 
 ## Uninstalling
 
-    pi remove git:github.com/justinkek/pr-comments
+    pi remove git:github.com/justinkek/pr-watcher
 
-    rm -rf ~/.pr-comments
+    rm -rf ~/.pr-watcher
 
 That takes the settings and the state with it, so nothing is left.
 

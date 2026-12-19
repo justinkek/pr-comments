@@ -1,13 +1,13 @@
 {
-	"name": "pr-comments",
-	"version": "0.5.1",
+	"name": "pr-watcher",
+	"version": "0.6.0",
 	"description": "One way to read a review comment, one recommendation per thread, and a watch on a pull request.",
 	"author": {
 		"name": "Justin Kek",
 		"email": "justinkekjq@gmail.com"
 	},
 	"license": "MIT",
-	"repository": "justinkek/pr-comments",
+	"repository": "justinkek/pr-watcher",
 	"ai-plugin-sdk": {
 		"version": "0.15.1"
 	},

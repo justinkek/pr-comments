@@ -1,17 +1,17 @@
 ---
 name: uninstall
-description: Remove pr-comments from this install
+description: Remove pr-watcher from this install
 ---
 
-# Uninstalling pr-comments
+# Uninstalling pr-watcher
 
 Running this skill is the go-ahead for the commands below, and for nothing else.
 Say what was removed and what was left.
 
 Stop and ask before removing anything they do not name.
 
-The settings and state are in `~/.pr-comments`, and the steps below remove
-them with the plugin. Where `PR_COMMENTS_HOME` is set, that is the
+The settings and state are in `~/.pr-watcher`, and the steps below remove
+them with the plugin. Where `PR_WATCHER_HOME` is set, that is the
 directory to remove.
 
 ## Afterwards
@@ -29,9 +29,9 @@ steps under the one that matches.
 A plugin directory under `~/.claude/plugins`, and a project directory you can
 write to. Everything works, and settings persist.
 
-    claude plugin uninstall pr-comments@pr-comments
-    claude plugin marketplace remove pr-comments
-    rm -rf ~/.pr-comments
+    claude plugin uninstall pr-watcher@pr-watcher
+    claude plugin marketplace remove pr-watcher
+    rm -rf ~/.pr-watcher
 
 The last of the three takes the settings and the state with it, so nothing is
 left.
@@ -44,35 +44,35 @@ it is ZCode's own.
 
 Remove it under Settings, Plugin Management, where it was added.
 
-    rm -rf ~/.pr-comments
+    rm -rf ~/.pr-watcher
 
 That takes the settings and the state with it, so nothing is left.
 
 ### Claude Chat
 
 Skills under `/mnt/skills/plugins/`, no plugin directory, and no
-`~/.pr-comments` written by anything but you. No hook runs, so nothing
+`~/.pr-watcher` written by anything but you. No hook runs, so nothing
 reads a settings file, and what a session start hook would print only arrives
 when the reload skill prints it.
 
 Open the plus menu, then Plugins, then Manage plugins, and remove it there.
 
-Nothing here writes `~/.pr-comments`, so the removal leaves nothing behind.
+Nothing here writes `~/.pr-watcher`, so the removal leaves nothing behind.
 
 ### Claude Cowork
 
-A plugin directory under `~/.claude/plugins`, with `~/.pr-comments/state`
+A plugin directory under `~/.claude/plugins`, with `~/.pr-watcher/state`
 written this session. Every hook runs, and the container is discarded when the
 session ends.
 
 Open the plus menu, then Plugins, then Manage plugins, and remove it there.
 
-`~/.pr-comments` is inside the session's container, which is discarded when
+`~/.pr-watcher` is inside the session's container, which is discarded when
 the session ends, so nothing is left after that.
 
 ## Note
 
-Rendered from pr-comments 0.5.1. Say that version when asked which one is
+Rendered from pr-watcher 0.6.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

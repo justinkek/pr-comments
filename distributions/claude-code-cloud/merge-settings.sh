@@ -11,10 +11,10 @@ checkout="$3"
 # The build fills this in before the file ships, so the braces are a
 # placeholder rather than an expansion.
 # shellcheck disable=SC1083
-stated=/opt/pr-comments/distributions/claude-code-cloud
+stated=/opt/pr-watcher/distributions/claude-code-cloud
 
 if ! command -v jq >/dev/null 2>&1; then
-  printf 'pr-comments: no jq to merge with, so %s was left as it was and no hooks are registered\n' \
+  printf 'pr-watcher: no jq to merge with, so %s was left as it was and no hooks are registered\n' \
     "$settings" >&2
   exit 1
 fi
@@ -31,7 +31,7 @@ run() {
     return 0
   fi
   rm -f "$written"
-  printf 'pr-comments: could not write %s, so it was left as it was\n' "$settings" >&2
+  printf 'pr-watcher: could not write %s, so it was left as it was\n' "$settings" >&2
   return 1
 }
 
@@ -41,7 +41,7 @@ fresh() { run "$rewrite rewrite" "$registrations"; }
 
 if ! jq --exit-status 'type == "object"' "$settings" >/dev/null 2>&1; then
   mv "$settings" "$settings.unreadable" || exit 1
-  printf 'pr-comments: %s did not read as an object, so it was kept as %s.unreadable and written fresh\n' \
+  printf 'pr-watcher: %s did not read as an object, so it was kept as %s.unreadable and written fresh\n' \
     "$settings" "$settings" >&2
   fresh
   exit
@@ -50,7 +50,7 @@ fi
 merge=$(cat <<'JQ'
 # A registration of this plugin, wherever an older install put it.
 def mine: (.command? // "") as $command
-  | ($command | contains($checkout + "/")) or ($command | contains("/pr-comments/"));
+  | ($command | contains($checkout + "/")) or ($command | contains("/pr-watcher/"));
 
 def kept($event):
   [ (.hooks[$event] // [])[]

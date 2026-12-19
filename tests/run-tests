@@ -10,7 +10,7 @@ if ! "$tests_directory/../build" "$built/distributions" "$built/INSTALL.md" >/de
   printf 'the build failed, so there is nothing to test\n' >&2
   exit 1
 fi
-export PR_COMMENTS_BUILT="$built/distributions"
+export PR_WATCHER_BUILT="$built/distributions"
 pass=0
 fail=0
 failures=""

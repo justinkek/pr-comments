@@ -1,17 +1,17 @@
 ---
 name: uninstall
-description: Remove pr-comments from this install
+description: Remove pr-watcher from this install
 ---
 
-# Uninstalling pr-comments
+# Uninstalling pr-watcher
 
 Running this skill is the go-ahead for the commands below, and for nothing else.
 Say what was removed and what was left.
 
 Stop and ask before removing anything they do not name.
 
-The settings and state are in `~/.pr-comments`, and the steps below remove
-them with the plugin. Where `PR_COMMENTS_HOME` is set, that is the
+The settings and state are in `~/.pr-watcher`, and the steps below remove
+them with the plugin. Where `PR_WATCHER_HOME` is set, that is the
 directory to remove.
 
 ## Afterwards
@@ -21,18 +21,18 @@ it goes when the session ends.
 
 ## The steps for this install
 
-    agy plugin uninstall pr-comments
-    rm -rf ~/.pr-comments
+    agy plugin uninstall pr-watcher
+    rm -rf ~/.pr-watcher
 
 Without the `agy` command, remove the folder instead of the first line:
 
-    rm -rf ~/.gemini/config/plugins/pr-comments
+    rm -rf ~/.gemini/config/plugins/pr-watcher
 
 The last line takes the settings and the state with it, so nothing is left.
 
 ## Note
 
-Rendered from pr-comments 0.5.1. Say that version when asked which one is
+Rendered from pr-watcher 0.6.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

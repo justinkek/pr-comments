@@ -1,4 +1,4 @@
-# pr-comments for Codex
+# pr-watcher for Codex
 
 (audience: humans)
 
@@ -10,8 +10,8 @@ those two commands are the whole install, and `/plugins` in the command line or
 the Plugins tab in the app does the same thing. Tell the person to run `/hooks`
 themselves, because trusting a hook is their call, not yours.
 
-    codex plugin marketplace add justinkek/pr-comments
-    codex plugin add pr-comments@pr-comments
+    codex plugin marketplace add justinkek/pr-watcher
+    codex plugin add pr-watcher@pr-watcher
 
 The plugin carries its own hooks and Codex reads them from the manifest, so
 there is nothing to register. Nothing runs yet, though: Codex skips a hook until
@@ -36,8 +36,8 @@ Two things send you back to that screen:
 
 ## Updating
 
-    codex plugin marketplace upgrade pr-comments
-    codex plugin add pr-comments@pr-comments
+    codex plugin marketplace upgrade pr-watcher
+    codex plugin add pr-watcher@pr-watcher
 
 Running `add` again re-installs at the snapshot's version; there is no separate
 update command.
@@ -48,9 +48,9 @@ then Hooks, then Plugin in the desktop app. Then start again.
 
 ## Uninstalling
 
-    codex plugin remove pr-comments@pr-comments
+    codex plugin remove pr-watcher@pr-watcher
 
-    rm -rf ~/.pr-comments
+    rm -rf ~/.pr-watcher
 
 The hooks go with the plugin, so nothing is left behind.
 

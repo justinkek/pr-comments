@@ -1,9 +1,9 @@
 ---
 name: update
-description: Update pr-comments to the latest version
+description: Update pr-watcher to the latest version
 ---
 
-# Updating pr-comments
+# Updating pr-watcher
 
 Running this skill is the go-ahead. Update, then say which version was
 installed and which one is now.
@@ -31,8 +31,8 @@ steps under the one that matches.
 A plugin directory under `~/.claude/plugins`, and a project directory you can
 write to. Everything works, and settings persist.
 
-    claude plugin marketplace update pr-comments
-    claude plugin update pr-comments@pr-comments
+    claude plugin marketplace update pr-watcher
+    claude plugin update pr-watcher@pr-watcher
 
 Load the new copy into a session already running by restarting it or running
 `/reload-plugins`.
@@ -40,7 +40,7 @@ Load the new copy into a session already running by restarting it or running
 If the version does not move, the marketplace snapshot is stale: the first of
 the two commands failed or was skipped.
 
-Your settings are in `~/.pr-comments` and no install touches them.
+Your settings are in `~/.pr-watcher` and no install touches them.
 
 ### ZCode
 
@@ -52,12 +52,12 @@ Update it under Settings, Plugin Management, where it was added. The bundled
 command line cannot install or update a plugin, so the only way in is the
 window.
 
-Your settings are in `~/.pr-comments` and no update touches them.
+Your settings are in `~/.pr-watcher` and no update touches them.
 
 ### Claude Chat
 
 Skills under `/mnt/skills/plugins/`, no plugin directory, and no
-`~/.pr-comments` written by anything but you. No hook runs, so nothing
+`~/.pr-watcher` written by anything but you. No hook runs, so nothing
 reads a settings file, and what a session start hook would print only arrives
 when the reload skill prints it.
 
@@ -65,7 +65,7 @@ Open the plus menu, then Plugins, then Manage plugins, and update it there.
 
 ### Claude Cowork
 
-A plugin directory under `~/.claude/plugins`, with `~/.pr-comments/state`
+A plugin directory under `~/.claude/plugins`, with `~/.pr-watcher/state`
 written this session. Every hook runs, and the container is discarded when the
 session ends.
 
@@ -73,7 +73,7 @@ Open the plus menu, then Plugins, then Manage plugins, and update it there.
 
 ## Note
 
-Rendered from pr-comments 0.5.1. Say that version when asked which one is
+Rendered from pr-watcher 0.6.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

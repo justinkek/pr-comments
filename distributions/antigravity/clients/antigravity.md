@@ -1,25 +1,25 @@
-# pr-comments for Antigravity
+# pr-watcher for Antigravity
 
 (audience: humans)
 
 ## Installing
 
-    git clone --depth 1 https://github.com/justinkek/pr-comments "${TMPDIR:-/tmp}/pr-comments-install"
-    mv "${TMPDIR:-/tmp}/pr-comments-install/distributions/antigravity" "${TMPDIR:-/tmp}/pr-comments-install/pr-comments"
-    agy plugin install "${TMPDIR:-/tmp}/pr-comments-install/pr-comments"
-    rm -rf "${TMPDIR:-/tmp}/pr-comments-install"
+    git clone --depth 1 https://github.com/justinkek/pr-watcher "${TMPDIR:-/tmp}/pr-watcher-install"
+    mv "${TMPDIR:-/tmp}/pr-watcher-install/distributions/antigravity" "${TMPDIR:-/tmp}/pr-watcher-install/pr-watcher"
+    agy plugin install "${TMPDIR:-/tmp}/pr-watcher-install/pr-watcher"
+    rm -rf "${TMPDIR:-/tmp}/pr-watcher-install"
 
 Install the folder, not the repository: `agy plugin install
-https://github.com/justinkek/pr-comments` would read the manifest at the top of the
+https://github.com/justinkek/pr-watcher` would read the manifest at the top of the
 repository, which is the SDK's and not one Antigravity reads.
 
 Without the `agy` command, copy the folder to where Antigravity looks for
 plugins of yours instead of the `agy` line:
 
     mkdir -p ~/.gemini/config/plugins
-    cp -R "${TMPDIR:-/tmp}/pr-comments-install/pr-comments" ~/.gemini/config/plugins/
+    cp -R "${TMPDIR:-/tmp}/pr-watcher-install/pr-watcher" ~/.gemini/config/plugins/
 
-The folder is renamed for the plugin, so the installed copy is called pr-comments
+The folder is renamed for the plugin, so the installed copy is called pr-watcher
 whether Antigravity names it after its folder or its manifest. Then start a new
 conversation. In the command line, `/hooks` lists the 5 commands the
 plugin registers.
@@ -29,21 +29,21 @@ so the skills are all that reaches a session.
 
 ## Updating
 
-    git clone --depth 1 https://github.com/justinkek/pr-comments "${TMPDIR:-/tmp}/pr-comments-install"
-    mv "${TMPDIR:-/tmp}/pr-comments-install/distributions/antigravity" "${TMPDIR:-/tmp}/pr-comments-install/pr-comments"
-    agy plugin uninstall pr-comments
-    agy plugin install "${TMPDIR:-/tmp}/pr-comments-install/pr-comments"
-    rm -rf "${TMPDIR:-/tmp}/pr-comments-install"
+    git clone --depth 1 https://github.com/justinkek/pr-watcher "${TMPDIR:-/tmp}/pr-watcher-install"
+    mv "${TMPDIR:-/tmp}/pr-watcher-install/distributions/antigravity" "${TMPDIR:-/tmp}/pr-watcher-install/pr-watcher"
+    agy plugin uninstall pr-watcher
+    agy plugin install "${TMPDIR:-/tmp}/pr-watcher-install/pr-watcher"
+    rm -rf "${TMPDIR:-/tmp}/pr-watcher-install"
 
 Antigravity has no update command, so an update is the old copy taken away and
 the new one put in its place. Without the `agy` command, replace the folder by
 hand instead of the two `agy` lines:
 
-    rm -rf ~/.gemini/config/plugins/pr-comments
-    cp -R "${TMPDIR:-/tmp}/pr-comments-install/pr-comments" ~/.gemini/config/plugins/
+    rm -rf ~/.gemini/config/plugins/pr-watcher
+    cp -R "${TMPDIR:-/tmp}/pr-watcher-install/pr-watcher" ~/.gemini/config/plugins/
 
 Antigravity keeps whether a plugin is turned on in its own `config.json`, and
-your settings are in `~/.pr-comments`, so the update touches neither. Start a new
+your settings are in `~/.pr-watcher`, so the update touches neither. Start a new
 conversation to be given the new copy.
 
 ## Trying a branch
@@ -51,20 +51,20 @@ conversation to be given the new copy.
 Install a branch or a tag in place of the released version by naming it on the
 clone, and otherwise following the install steps above:
 
-    git clone --depth 1 --branch <branch-or-tag> https://github.com/justinkek/pr-comments "${TMPDIR:-/tmp}/pr-comments-install"
+    git clone --depth 1 --branch <branch-or-tag> https://github.com/justinkek/pr-watcher "${TMPDIR:-/tmp}/pr-watcher-install"
 
 To go back to the released version, run the install steps as they are written.
-Your settings live in `~/.pr-comments` and neither the install nor the update touches
+Your settings live in `~/.pr-watcher` and neither the install nor the update touches
 them.
 
 ## Uninstalling
 
-    agy plugin uninstall pr-comments
-    rm -rf ~/.pr-comments
+    agy plugin uninstall pr-watcher
+    rm -rf ~/.pr-watcher
 
 Without the `agy` command, remove the folder instead of the first line:
 
-    rm -rf ~/.gemini/config/plugins/pr-comments
+    rm -rf ~/.gemini/config/plugins/pr-watcher
 
 The last line takes the settings and the state with it, so nothing is left.
 

@@ -1,11 +1,11 @@
-# pr-comments for Claude Cowork
+# pr-watcher for Claude Cowork
 
 (audience: humans)
 
 ## Installing
 
 Open the plus menu beside the message box, then Plugins, then Browse plugins,
-and install pr-comments. Its skills appear under the plugin's own entry
+and install pr-watcher. Its skills appear under the plugin's own entry
 in that menu.
 
 The hooks run here, so a conversation started after the install gets what the
@@ -26,7 +26,7 @@ Open the plus menu, then Plugins, then Manage plugins, and update it there.
 
 Open the plus menu, then Plugins, then Manage plugins, and remove it there.
 
-`~/.pr-comments` is inside the session's container, which is discarded when
+`~/.pr-watcher` is inside the session's container, which is discarded when
 the session ends, so nothing is left after that.
 
 ## Note

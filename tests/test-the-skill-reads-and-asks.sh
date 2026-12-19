@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-built="${PR_COMMENTS_BUILT:?run this through tests/run-tests}"
+built="${PR_WATCHER_BUILT:?run this through tests/run-tests}"
 
 pass=0
 fail=0

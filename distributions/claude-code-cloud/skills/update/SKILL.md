@@ -1,9 +1,9 @@
 ---
 name: update
-description: Update pr-comments to the latest version
+description: Update pr-watcher to the latest version
 ---
 
-# Updating pr-comments
+# Updating pr-watcher
 
 Running this skill is the go-ahead. Update, then say which version was
 installed and which one is now.
@@ -24,32 +24,32 @@ If it was already the latest, say so and change nothing.
 ## The steps for this install
 
 Installed by the Cloud Session Install Script from
-🔗 [the install instructions](https://github.com/justinkek/pr-comments/blob/main/INSTALL.md), where the checkout lives at
-`/opt/pr-comments` inside the container.
+🔗 [the install instructions](https://github.com/justinkek/pr-watcher/blob/main/INSTALL.md), where the checkout lives at
+`/opt/pr-watcher` inside the container.
 
 For every session, edit anything in the Setup script field of your cloud
 environment. The edit rebuilds the environment, which runs the script again and
 pulls the latest release. An untouched environment rebuilds about weekly on its
 own, so it follows releases either way.
 
-For the current session, run `/pr-comments-update`, or ask the agent to
-update pr-comments.
+For the current session, run `/pr-watcher-update`, or ask the agent to
+update pr-watcher.
 
 (audience: agents) Run the refresh script. Pulling the checkout on its own is not an update.
 
-    printf '{}' | /opt/pr-comments/distributions/claude-code-cloud/refresh.sh
+    printf '{}' | /opt/pr-watcher/distributions/claude-code-cloud/refresh.sh
 
 (audience: agents) Then run the session start hook again, since the copy in the
 menu is the one loaded before the update:
 
-    printf '{}' | /opt/pr-comments/distributions/claude-code-cloud/hooks/load-rules.sh
+    printf '{}' | /opt/pr-watcher/distributions/claude-code-cloud/hooks/load-rules.sh
 
 Run `/reload-skills` when you want the menu to list the new copy. The skills on
 disk are already the new ones, and an agent reads them there.
 
 ## Note
 
-Rendered from pr-comments 0.5.1. Say that version when asked which one is
+Rendered from pr-watcher 0.6.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

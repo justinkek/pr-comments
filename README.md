@@ -1,4 +1,4 @@
-# pr-comments
+# pr-watcher
 
 One way to read a review comment, one recommendation per thread, and a watch on a pull request.
 
@@ -25,7 +25,7 @@ acting on it.
 
 ## The skill
 
-`/pr-comments-review-comments` lists the unresolved threads on a pull request,
+`/pr-watcher-review-comments` lists the unresolved threads on a pull request,
 labelled and with a recommendation each, then works through them one at a
 time, asking before each change and waiting before the next thread. It takes a
 pull request's number or URL, or reads the one for the current branch, in the
@@ -41,7 +41,7 @@ and nothing is written to the pull request at all.
 
 ## Watching a pull request
 
-`/pr-comments-watch-pull-request` starts `scripts/pr-watch` in the background after you open a pull request. It prints one line for each of these, and each line says what to do next:
+`/pr-watcher-watch-pull-request` starts `scripts/pr-watch` in the background after you open a pull request. It prints one line for each of these, and each line says what to do next:
 
 - a new comment, inline comment or review from someone other than the agent
 - the checks on the head commit all finished, passed or failed
@@ -56,7 +56,11 @@ It listens with `gh event listen`, reads the pull request afresh after each even
 | --- | --- | --- |
 | `ANSWER_THREADS` | `on` | `on` replies in a thread and resolves it once you approved that thread and its work is done; `off` writes nothing to the pull request |
 
-Change it with `/pr-comments-settings`. In 0.3.0 alone the default was `off`.
+Change it with `/pr-watcher-settings`. In 0.3.0 alone the default was `off`.
+
+### Renamed from pr-comments
+
+The plugin was called pr-comments until 0.6.0, so its commands were `/pr-comments-*`, its settings `PR_COMMENTS_*` and its folder `~/.pr-comments`. Where `~/.pr-watcher/settings.json` is missing and `~/.pr-comments/settings.json` is there, a session start copies it across once and leaves the old folder alone. A `PR_COMMENTS_*` variable in your environment still counts where the `PR_WATCHER_*` one is not set.
 
 ## What it costs
 
@@ -75,7 +79,7 @@ It calls no model.
 Copy/paste into your CLI prompt:
 
 ```text
-Install the pr-comments plugin from https://github.com/justinkek/pr-comments, refer to the repo's INSTALL.md for instructions.
+Install the pr-watcher plugin from https://github.com/justinkek/pr-watcher, refer to the repo's INSTALL.md for instructions.
 ```
 
 Or 🔗 [check the installation instructions](INSTALL.md).

@@ -1,5 +1,5 @@
 {
-	"name": "pr-comments",
+	"name": "pr-watcher",
 	"description": "One way to read a review comment, one recommendation per thread, and a watch on a pull request.",
 	"owner": {
 		"name": "Justin Kek",
@@ -7,7 +7,7 @@
 	},
 	"plugins": [
 		{
-			"name": "pr-comments",
+			"name": "pr-watcher",
 			"source": "./distributions/claude",
 			"description": "One way to read a review comment, one recommendation per thread, and a watch on a pull request."
 		}

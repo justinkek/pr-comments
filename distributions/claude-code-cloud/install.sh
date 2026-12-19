@@ -12,7 +12,7 @@ mkdir -p "$skills"
 # plugin's name here, the way a plugin install would give it.
 for source in "$folder"/skills/*/; do
   [ -f "$source/SKILL.md" ] || continue
-  named="pr-comments-$(basename "$source")"
+  named="pr-watcher-$(basename "$source")"
   rm -rf "${skills:?}/$named"
   cp -R "$source." "$skills/$named/"
   if [ "$(head -1 "$source/SKILL.md")" = "---" ]; then
@@ -25,10 +25,10 @@ done
 # when it says it was rendered from this plugin, since another plugin's may
 # sit under the same name.
 for bare in reload settings uninstall update; do
-  if grep --quiet --fixed-strings "Rendered from pr-comments " "$skills/$bare/SKILL.md" 2>/dev/null; then
+  if grep --quiet --fixed-strings "Rendered from pr-watcher " "$skills/$bare/SKILL.md" 2>/dev/null; then
     rm -rf "${skills:?}/$bare"
   fi
-  rm -f "$HOME/.claude/commands/pr-comments-$bare.md"
+  rm -f "$HOME/.claude/commands/pr-watcher-$bare.md"
 done
 
 "$folder/merge-settings.sh" "$folder/settings.json" "$HOME/.claude/settings.json" "$folder"

@@ -1,12 +1,12 @@
 {
-	"name": "pr-comments",
+	"name": "pr-watcher",
 	"interface": {
-		"displayName": "pr-comments",
+		"displayName": "pr-watcher",
 		"shortDescription": "One way to read a review comment, one recommendation per thread, and a watch on a pull request."
 	},
 	"plugins": [
 		{
-			"name": "pr-comments",
+			"name": "pr-watcher",
 			"source": {
 				"source": "local",
 				"path": "./distributions/codex"

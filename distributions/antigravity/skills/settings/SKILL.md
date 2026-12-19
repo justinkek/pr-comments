@@ -1,12 +1,12 @@
 ---
 name: settings
-description: Change pr-comments's settings
+description: Change pr-watcher's settings
 ---
 
-# pr-comments settings
+# pr-watcher settings
 
-Settings are stored in `~/.pr-comments/settings.json`, one JSON object whose keys
-are the keys below without the `PR_COMMENTS_` they carry in the environment:
+Settings are stored in `~/.pr-watcher/settings.json`, one JSON object whose keys
+are the keys below without the `PR_WATCHER_` they carry in the environment:
 
 ```json
 {
@@ -17,23 +17,23 @@ are the keys below without the `PR_COMMENTS_` they carry in the environment:
 
 | Key | Default | What it does, and what to say when setting it |
 | --- | --- | --- |
-| `PR_COMMENTS_STOP_NOTE_DIRECTORY` | `~/.pr-comments/state/notes` | where a turn's notes are written |
-| `PR_COMMENTS_UPDATE_CHECK` | `on` | asks once a day whether a newer version is out |
-| `PR_COMMENTS_UPDATE_CHECK_DAYS` | `1` | days between those asks |
-| `PR_COMMENTS_VERSION_SOURCE` | `https://raw.githubusercontent.com/justinkek/pr-comments/main/package.json` | where the update check reads the published version from |
-| `PR_COMMENTS_ANSWER_THREADS` | `on` | whether to write the reply in the thread and resolve it once a thread's work is approved and done |
+| `PR_WATCHER_STOP_NOTE_DIRECTORY` | `~/.pr-watcher/state/notes` | where a turn's notes are written |
+| `PR_WATCHER_UPDATE_CHECK` | `on` | asks once a day whether a newer version is out |
+| `PR_WATCHER_UPDATE_CHECK_DAYS` | `1` | days between those asks |
+| `PR_WATCHER_VERSION_SOURCE` | `https://raw.githubusercontent.com/justinkek/pr-watcher/main/package.json` | where the update check reads the published version from |
+| `PR_WATCHER_ANSWER_THREADS` | `on` | whether to write the reply in the thread and resolve it once a thread's work is approved and done |
 
-`PR_COMMENTS_HOME` moves the settings file and the state under it together.
+`PR_WATCHER_HOME` moves the settings file and the state under it together.
 
 A list setting ships a list of items. Each file turns an item off with `false`
 or adds one with `true`, and keeps every other item the plugin ships, so a new
 version's items still arrive. Its `_SHIPPED` switch set to `off` leaves out the
 shipped items, so the list is only what is turned on.
 
-A project can hold settings of its own in `.pr-comments/settings.json` at its
+A project can hold settings of its own in `.pr-watcher/settings.json` at its
 root, in the same shape, and a person can hold their own for that project in
-`.pr-comments/settings.local.json` beside it. The hooks read the local file
-first, then the project's, then `~/.pr-comments/settings.json`, and an environment
+`.pr-watcher/settings.local.json` beside it. The hooks read the local file
+first, then the project's, then `~/.pr-watcher/settings.json`, and an environment
 variable before any of them; for a list, the first of those to name an item
 decides it. Write the project's file when the user wants a value for everyone
 working in the project, and say that it is a file to commit. Write the local
@@ -41,9 +41,9 @@ one when they want it for themselves in this project alone, and say it is a
 file to leave out of git.
 
 An environment variable holds a list as the same JSON object a file holds:
-`PR_COMMENTS_<LIST_KEY>='{"an-item": false}'`.
+`PR_WATCHER_<LIST_KEY>='{"an-item": false}'`.
 
-A file that holds a `pr-comments` setting as `key = value` lines is from before
+A file that holds a `pr-watcher` setting as `key = value` lines is from before
 the SDK wrote JSON, and no hook reads it. Offer to write each of its values
 again with the steps below, then remove it.
 
@@ -57,7 +57,7 @@ file: follow them instead, since nothing would read what you wrote.
 Run this once per key, and edit no file yourself:
 
 ```
-bash "$HOME/.gemini/config/plugins/pr-comments/set-setting.sh" <key> <value>
+bash "$HOME/.gemini/config/plugins/pr-watcher/set-setting.sh" <key> <value>
 ```
 
 It creates the file if it is not there, puts the new value where the old one
@@ -70,7 +70,7 @@ since the hooks read it as the default.
 
 For a list setting, name the item and then `on` or `off`, once per item:
 ```
-bash "$HOME/.gemini/config/plugins/pr-comments/set-setting.sh" <list key> <item> on|off
+bash "$HOME/.gemini/config/plugins/pr-watcher/set-setting.sh" <list key> <item> on|off
 ```
 
 For the project's own file, put `--project <directory>` before the key,
@@ -90,10 +90,10 @@ A key another setting has turned off keeps its value and says so in the parenthe
 
 | Key                                        | Value |
 | ------------------------------------------ | ----- |
-| `PR_COMMENTS_UPDATE_CHECK` | `off` (set) |
-| `PR_COMMENTS_UPDATE_CHECK_DAYS` | `1` (set - n.a. because `PR_COMMENTS_UPDATE_CHECK` is set to `off`) |
+| `PR_WATCHER_UPDATE_CHECK` | `off` (set) |
+| `PR_WATCHER_UPDATE_CHECK_DAYS` | `1` (set - n.a. because `PR_WATCHER_UPDATE_CHECK` is set to `off`) |
 
-One pair does this. `PR_COMMENTS_UPDATE_CHECK = off` asks nothing, so `PR_COMMENTS_UPDATE_CHECK_DAYS` throttles nothing.
+One pair does this. `PR_WATCHER_UPDATE_CHECK = off` asks nothing, so `PR_WATCHER_UPDATE_CHECK_DAYS` throttles nothing.
 
 ## What not to do
 
@@ -112,7 +112,7 @@ run the reload skill to be given it again with the new one.
 
 ## Note
 
-Rendered from pr-comments 0.5.1. Say that version when asked which one is
+Rendered from pr-watcher 0.6.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

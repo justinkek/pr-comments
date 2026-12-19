@@ -1,4 +1,4 @@
-# Where pr-comments can be installed
+# Where pr-watcher can be installed
 
 (audience: humans)
 

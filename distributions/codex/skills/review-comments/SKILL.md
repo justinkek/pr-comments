@@ -13,7 +13,7 @@ and the person has said to go ahead on that thread.
 ## Usage
 
 ```
-/pr-comments-review-comments [<pull request URL or number>]
+/pr-watcher-review-comments [<pull request URL or number>]
 ```
 
 With no argument, the pull request is the one for the current branch. Only the
