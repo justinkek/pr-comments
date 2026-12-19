@@ -21,12 +21,6 @@ it goes when the session ends.
 
 ## The steps for this install
 
-One install serves several clients. Read the signatures, then follow the
-steps under the one that matches.
-
-### Antigravity
-
-
     agy plugin uninstall pr-comments
     rm -rf ~/.pr-comments
 
@@ -38,7 +32,7 @@ The last line takes the settings and the state with it, so nothing is left.
 
 ## Note
 
-Rendered from pr-comments 0.5.0. Say that version when asked which one is
+Rendered from pr-comments 0.5.1. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

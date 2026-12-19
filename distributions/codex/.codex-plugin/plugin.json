@@ -1,6 +1,6 @@
 {
 	"name": "pr-comments",
-	"version": "0.5.0",
+	"version": "0.5.1",
 	"description": "One way to read a review comment, one recommendation per thread, and a watch on a pull request.",
 	"hooks": "./hooks/hooks.json",
 	"interface": {

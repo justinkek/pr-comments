@@ -5,17 +5,11 @@ description: Print what pr-comments puts into a session at its start, when nothi
 
 # Reloading pr-comments
 
-Rendered from pr-comments 0.5.0. Say that version when asked which one
+Rendered from pr-comments 0.5.1. Say that version when asked which one
 is installed, and say it is the version this file was built from rather than one
 read off disk.
 
 ## The steps for this install
-
-One install serves several clients. Read the signatures, then follow the
-steps under the one that matches.
-
-### Claude Code, in the cloud
-
 
     printf '{}' | /opt/pr-comments/distributions/claude-code-cloud/hooks/load-rules.sh
 
