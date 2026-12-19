@@ -11,12 +11,6 @@ read off disk.
 
 ## The steps for this install
 
-One install serves several clients. Read the signatures, then follow the
-steps under the one that matches.
-
-### Antigravity
-
-
     printf '{}' | bash ~/.gemini/config/plugins/pr-comments/hooks/load-rules.sh
 
 If that file is not there, the plugin was installed somewhere else, so find it

@@ -23,12 +23,6 @@ If it was already the latest, say so and change nothing.
 
 ## The steps for this install
 
-One install serves several clients. Read the signatures, then follow the
-steps under the one that matches.
-
-### Antigravity
-
-
     git clone --depth 1 https://github.com/justinkek/pr-comments "${TMPDIR:-/tmp}/pr-comments-install"
     mv "${TMPDIR:-/tmp}/pr-comments-install/distributions/antigravity" "${TMPDIR:-/tmp}/pr-comments-install/pr-comments"
     agy plugin uninstall pr-comments
