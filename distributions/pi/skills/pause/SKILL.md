@@ -21,7 +21,7 @@ Tell them `/pr-comments-resume` turns it back on.
 
 ## Note
 
-Rendered from pr-comments 0.4.0. Say that version when asked which one is
+Rendered from pr-comments 0.5.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 
