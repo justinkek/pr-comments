@@ -8,4 +8,4 @@ payload="$(cat)"
 rules="$(plugin_folder rules)/pr-comments.md"
 [ -f "$rules" ] || exit 0
 
-rules_filtered "$rules" | sed "s|{scripts}|$(plugin_folder scripts)|g" | hook_say "$(hook_event_of "$payload")"
+rules_filtered "$rules" | hook_say "$(hook_event_of "$payload")"
