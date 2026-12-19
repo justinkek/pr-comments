@@ -64,14 +64,18 @@ assert "a group ends in one commit the person confirms" "$?" "a group is committ
 
 printf '\nTest group: ANSWER_THREADS decides whether a thread is answered\n'
 
-printf '%s' "$rules" | grep --quiet --fixed-strings 'Write no reply in the thread'
-assert "with nothing set, no thread is answered or resolved" "$?" "an install writes to a pull request nobody asked it to"
+printf '%s' "$rules" | grep --quiet --fixed-strings 'Reply in the thread'
+assert "with nothing set, a thread is answered" "$?" "the default is not on"
 
-printf '%s' "$rules" | grep --quiet --invert-match --fixed-strings 'Reply in the thread'
-assert "and the reply is not asked for" "$?" "a session is told both"
+printf '%s' "$rules" | grep --quiet --fixed-strings 'once the person has said to go ahead on that thread'
+assert "and only once the person approved that thread" "$?" "an install writes to a pull request nobody asked it to"
 
-printf '%s' "$rules" | grep --quiet --fixed-strings 'the person resolves it from its link'
-assert "and it says who resolves a thread" "$?" "nobody is told the thread stays open"
+printf '%s' "$rules" | grep --quiet --invert-match --fixed-strings 'Write no reply in the thread'
+assert "and it is not also told to stay silent" "$?" "a session is told both"
+
+off_rules="$(PR_COMMENTS_ANSWER_THREADS=off said default-off)"
+printf '%s' "$off_rules" | grep --quiet --fixed-strings 'the person resolves it from its link'
+assert "turned off, it says who resolves a thread" "$?" "nobody is told the thread stays open"
 
 on="$(PR_COMMENTS_ANSWER_THREADS=on said on)"
 off="$(PR_COMMENTS_ANSWER_THREADS=off said off)"
