@@ -5,7 +5,7 @@ description: Print what pr-comments puts into a session at its start, when nothi
 
 # Reloading pr-comments
 
-Rendered from pr-comments 0.3.0. Say that version when asked which one
+Rendered from pr-comments 0.4.0. Say that version when asked which one
 is installed, and say it is the version this file was built from rather than one
 read off disk.
 
@@ -164,7 +164,7 @@ four lines once. A thread the person skipped gets none: it was not a defect.
 
 ## Writing the reply
 
-- Write no reply in the thread and resolve nothing, even where the work is done. Give your recommendation, make the changes the person approves, and leave every thread as it is: the person resolves it from its link.
+- Reply in the thread and resolve it once the person has said to go ahead on that thread and the work it asked for is done. One reply, stating what you did or why you did not, and nothing else: no restating the comment, no thanks, no summary of the change. A thread you did not act on stays open, with your reason in it.
 
 ## Note
 

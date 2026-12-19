@@ -35,16 +35,17 @@ The listing is one read-only GraphQL call, because the REST API does not say
 whether a thread is resolved. Review summaries and comments in the
 conversation are not threads and are not listed.
 
-As installed, nothing is written to the pull request: no reply, and no thread
-resolved. You resolve a thread from its link.
+As installed, a reply is written in a thread, and the thread resolved, only
+once you approved that thread and its work is done. Turn `ANSWER_THREADS` off
+and nothing is written to the pull request at all.
 
 ## Settings
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `ANSWER_THREADS` | `off` | `on` replies in a thread and resolves it once you approved that thread and its work is done; `off` writes nothing to the pull request |
+| `ANSWER_THREADS` | `on` | `on` replies in a thread and resolves it once you approved that thread and its work is done; `off` writes nothing to the pull request |
 
-Change it with `/pr-comments-settings`. Before 0.3.0 the default was `on`.
+Change it with `/pr-comments-settings`. In 0.3.0 alone the default was `off`.
 
 ## What it costs
 
