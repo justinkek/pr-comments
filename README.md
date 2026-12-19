@@ -1,6 +1,6 @@
 # pr-comments
 
-One way to read a review comment, and one recommendation per thread.
+One way to read a review comment, one recommendation per thread, and a watch on a pull request.
 
 ## What it does
 
@@ -38,6 +38,17 @@ conversation are not threads and are not listed.
 As installed, a reply is written in a thread, and the thread resolved, only
 once you approved that thread and its work is done. Turn `ANSWER_THREADS` off
 and nothing is written to the pull request at all.
+
+## Watching a pull request
+
+`/pr-comments-watch-pull-request` starts `scripts/pr-watch` in the background after you open a pull request. It prints one line for each of these, and each line says what to do next:
+
+- a new comment, inline comment or review from someone other than the agent
+- the checks on the head commit all finished, passed or failed
+- a merge conflict with the base, or the branch falling behind it: the line says to merge the base in, never to rebase or force-push
+- the pull request merged (exit 0) or closed (exit 3), which ends the watch
+
+It listens with `gh event listen`, reads the pull request afresh after each event so a repeated or missed one is harmless, and reads it every five minutes besides. Where `gh` cannot listen it polls every minute. It writes nothing to the pull request or the branch. Comments that start with `[agent]` are the agent's own and are skipped. Its settings are environment variables, listed in the skill.
 
 ## Settings
 

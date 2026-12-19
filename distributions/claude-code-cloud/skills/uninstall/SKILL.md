@@ -21,12 +21,18 @@ it goes when the session ends.
 
 ## The steps for this install
 
+One install serves several clients. Read the signatures, then follow the
+steps under the one that matches.
+
+### Claude Code, in the cloud
+
+
 Clear the Setup script field of your cloud environment, and start a new session.
 The container is rebuilt without it, and nothing of the old one is left.
 
 ## Note
 
-Rendered from pr-comments 0.4.0. Say that version when asked which one is
+Rendered from pr-comments 0.5.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

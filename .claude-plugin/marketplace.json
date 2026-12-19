@@ -1,6 +1,6 @@
 {
 	"name": "pr-comments",
-	"description": "One way to read a review comment, and one recommendation per thread.",
+	"description": "One way to read a review comment, one recommendation per thread, and a watch on a pull request.",
 	"owner": {
 		"name": "Justin Kek",
 		"email": "justinkekjq@gmail.com"
@@ -9,7 +9,7 @@
 		{
 			"name": "pr-comments",
 			"source": "./distributions/claude",
-			"description": "One way to read a review comment, and one recommendation per thread."
+			"description": "One way to read a review comment, one recommendation per thread, and a watch on a pull request."
 		}
 	]
 }

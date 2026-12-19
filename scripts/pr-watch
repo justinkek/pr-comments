@@ -1,0 +1,235 @@
+#!/usr/bin/env bash
+# Watches one pull request and prints one line per thing that needs the author's attention.
+#
+#   pr-watch <pull request URL or number> [--since <ISO 8601 UTC time>] [--once]
+#
+# It prints a line when:
+#   - someone other than the agent writes a comment, an inline comment or a review
+#   - the checks on the head commit have all finished, passed or failed
+#   - the pull request conflicts with its base, or the branch falls behind it
+#   - the pull request is merged (exit 0) or closed (exit 3)
+# It never writes to the pull request or the branch.
+#
+# Comments whose text starts with the agent marker (default "[agent]") are the agent's
+# own and are skipped. Comments already there when the watch starts are not reported,
+# unless --since names a time, and then those written after it are.
+#
+# It listens with `gh event listen` and reads the pull request afresh after each event,
+# so a repeated or missed event is harmless; it also reads it every
+# PR_WATCH_FALLBACK_INTERVAL seconds. Where the event stream cannot start or ends, it
+# polls every PR_WATCH_INTERVAL seconds instead. --once reads once and exits.
+#
+# Settings, all optional:
+#   PR_WATCH_GH                has `gh` replaced by another program (tests)
+#   PR_WATCH_EVENTS            off to poll only
+#   PR_WATCH_INTERVAL          seconds between reads when polling, 60
+#   PR_WATCH_FALLBACK_INTERVAL seconds between reads when listening, 300
+#   PR_WATCH_SETTLE            seconds to wait for more events before reading, 2
+#   PR_WATCH_AGENT_MARKER      the text an agent's own comments start with, [agent]
+#   PR_WATCH_STATE_DIR         where what was already reported is kept, between runs
+set -euo pipefail
+
+gh_program="${PR_WATCH_GH:-gh}"
+events_mode="${PR_WATCH_EVENTS:-on}"
+interval="${PR_WATCH_INTERVAL:-60}"
+fallback="${PR_WATCH_FALLBACK_INTERVAL:-300}"
+settle="${PR_WATCH_SETTLE:-2}"
+marker="${PR_WATCH_AGENT_MARKER:-[agent]}"
+event_types="com.github.pull_request.review.submitted.v1,com.github.pull_request.comment.created.v1,com.github.pull_request.state.changed.v1,com.github.pull_request.head.changed.v1,com.github.pull_request.merge_conflict.v1,com.github.pull_request.check_suite.status.changed.v1"
+
+usage() {
+  printf 'usage: pr-watch <pull request URL or number> [--since <ISO 8601 UTC time>] [--once]\n' >&2
+  exit 2
+}
+
+pull_request=""
+since=""
+once=false
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --since) [ -n "${2:-}" ] || usage; since="$2"; shift 2 ;;
+    --since=*) since="${1#--since=}"; shift ;;
+    --once) once=true; shift ;;
+    -*) usage ;;
+    *) [ -z "$pull_request" ] || usage; pull_request="$1"; shift ;;
+  esac
+done
+[ -n "$pull_request" ] || usage
+
+for number_setting in "$interval" "$fallback" "$settle"; do
+  case "$number_setting" in
+    "" | *[!0-9]*) printf '[pr-watch] an interval is whole seconds, not %s\n' "$number_setting" >&2; exit 2 ;;
+  esac
+done
+if [ -n "$since" ]; then
+  case "$since" in
+    [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z) ;;
+    *) printf '[pr-watch] --since is an ISO 8601 UTC time such as 2026-12-04T15:00:00Z, not %s\n' "$since" >&2; exit 2 ;;
+  esac
+fi
+
+for required in "$gh_program" jq; do
+  command -v "$required" >/dev/null 2>&1 || { printf '[pr-watch] %s is required\n' "$required" >&2; exit 1; }
+done
+
+gh() { "$gh_program" "$@"; }
+
+if ! view="$(gh pr view "$pull_request" --json url,number 2>/dev/null)"; then
+  printf '[pr-watch] no pull request found for %s, or gh is not signed in (gh auth login)\n' "$pull_request" >&2
+  exit 1
+fi
+url="$(jq -r .url <<<"$view")"
+number="$(jq -r .number <<<"$view")"
+repository="${url#*://*/}"
+repository="${repository%%/pull/*}"
+
+state="${PR_WATCH_STATE_DIR:-${TMPDIR:-/tmp}/pr-watch-$(printf '%s' "$repository" | tr '/' '-')-$number}"
+mkdir -p "$state"
+persistent_state=false
+[ -z "${PR_WATCH_STATE_DIR:-}" ] || persistent_state=true
+
+if ! $once && [ -f "$state/pid" ] && kill -0 "$(cat "$state/pid")" 2>/dev/null; then
+  printf '[pr-watch] already watching %s (process %s); one watch is enough\n' "$url" "$(cat "$state/pid")"
+  exit 0
+fi
+$once || printf '%s\n' "$$" >"$state/pid"
+
+listener=""
+cleanup() {
+  [ -z "$listener" ] || kill "$listener" 2>/dev/null || true
+  $once || rm -f "$state/pid" "$state/events.fifo"
+  $persistent_state || $once || rm -rf "$state"
+}
+trap cleanup EXIT
+trap 'exit 143' TERM INT HUP
+
+touch "$state/seen"
+
+emit() { printf '[pr-watch] %s\n' "$1"; }
+
+remember() { # remember <name> <value>, and say whether the value is new
+  local previous=""
+  [ ! -f "$state/$1" ] || previous="$(cat "$state/$1")"
+  printf '%s' "$2" >"$state/$1"
+  [ "$previous" != "$2" ]
+}
+
+read_comments() {
+  local own
+  own="((.body // \"\") | startswith($(jq -nc --arg m "$marker" '$m')))"
+  { gh api "repos/$repository/issues/$number/comments" --paginate --jq \
+      ".[] | [\"comment\", (.id|tostring), .created_at, .user.login, .html_url, $own] | @tsv" 2>/dev/null || true
+    gh api "repos/$repository/pulls/$number/comments" --paginate --jq \
+      ".[] | [\"inline comment\", (.id|tostring), .created_at, .user.login, .html_url, $own] | @tsv" 2>/dev/null || true
+    gh api "repos/$repository/pulls/$number/reviews" --paginate --jq \
+      ".[] | select(.submitted_at != null and ((.body // \"\") != \"\" or .state != \"COMMENTED\")) | [\"review (\" + (.state | ascii_downcase | gsub(\"_\"; \" \")) + \")\", \"r\" + (.id|tostring), .submitted_at, .user.login, .html_url, $own] | @tsv" 2>/dev/null || true
+  } | sort -t "$(printf '\t')" -k3
+}
+
+check_comments() {
+  local first=false kind id time author link own key
+  [ -f "$state/started" ] || first=true
+  while IFS="$(printf '\t')" read -r kind id time author link own; do
+    [ -n "$id" ] || continue
+    key="${kind%% *}-$id"
+    grep -qxF "$key" "$state/seen" && continue
+    printf '%s\n' "$key" >>"$state/seen"
+    [ "$own" = "false" ] || continue
+    if $first && { [ -z "$since" ] || [[ ! "$time" > "$since" ]]; }; then continue; fi
+    emit "$kind by @$author: $link - read it, reply to it (start your reply with $marker) or tell the user what it asks, push any fix, then keep watching"
+  done < <(read_comments)
+}
+
+check_checks() {
+  local sha="$1" checks total pending failed
+  checks="$(gh pr checks "$number" --repo "$repository" --json name,bucket 2>/dev/null || true)"
+  jq -e 'type == "array" and length > 0' >/dev/null 2>&1 <<<"$checks" || return 0
+  total="$(jq 'length' <<<"$checks")"
+  pending="$(jq '[.[] | select(.bucket == "pending")] | length' <<<"$checks")"
+  [ "$pending" -eq 0 ] || return 0
+  failed="$(jq -r '[.[] | select(.bucket == "fail" or .bucket == "cancel") | .name] | join(", ")' <<<"$checks")"
+  if [ -z "$failed" ]; then
+    remember checks "passed:$sha" && emit "all $total checks passed on $url - nothing to do" || true
+  else
+    remember checks "failed:$sha:$failed" && emit "checks failed on $url: $failed - read their logs with gh run view --log-failed, fix them on the branch, commit and push (never force-push), then keep watching" || true
+  fi
+}
+
+check_base() {
+  local base="$1" mergeable="$2" head_owner="$3" head_branch="$4" behind=0
+  if [ "$mergeable" = "CONFLICTING" ]; then
+    remember conflict "conflict" && emit "$url conflicts with $base - merge origin/$base into the branch (git fetch origin, git merge origin/$base), resolve the conflicts, run the tests, push; never rebase or force-push; then keep watching" || true
+    return 0
+  fi
+  remember conflict "" || true
+  behind="$(gh api "repos/$repository/compare/$base...$head_owner:$head_branch" --jq .behind_by 2>/dev/null || echo 0)"
+  case "$behind" in "" | *[!0-9]*) behind=0 ;; esac
+  if [ "$behind" -gt 0 ]; then
+    remember behind "behind" && emit "the branch is $behind commits behind $base on $url - merge origin/$base into it (git fetch origin, git merge origin/$base), run the tests, push; never rebase or force-push; then keep watching" || true
+  else
+    remember behind "" || true
+  fi
+}
+
+pass() {
+  local pr st base mergeable sha head_owner head_branch
+  pr="$(gh pr view "$number" --repo "$repository" --json state,baseRefName,mergeable,headRefOid,headRefName,headRepositoryOwner 2>/dev/null)" || {
+    emit "could not read $url this time, will try again"
+    return 0
+  }
+  st="$(jq -r .state <<<"$pr")"
+  case "$st" in
+    MERGED) emit "$url was merged - stop watching, nothing more to do"; exit 0 ;;
+    CLOSED) emit "$url was closed without a merge - stop watching and tell the user"; exit 3 ;;
+  esac
+  base="$(jq -r .baseRefName <<<"$pr")"
+  mergeable="$(jq -r .mergeable <<<"$pr")"
+  sha="$(jq -r .headRefOid <<<"$pr")"
+  head_owner="$(jq -r '.headRepositoryOwner.login // ""' <<<"$pr")"
+  head_branch="$(jq -r .headRefName <<<"$pr")"
+  [ -n "$head_owner" ] || head_owner="${repository%%/*}"
+
+  check_comments
+  : >"$state/started"
+  check_checks "$sha"
+  check_base "$base" "$mergeable" "$head_owner" "$head_branch"
+}
+
+if $once; then
+  pass
+  exit 0
+fi
+
+listening=false
+if [ "$events_mode" != "off" ]; then
+  fifo="$state/events.fifo"
+  rm -f "$fifo"
+  mkfifo "$fifo"
+  gh event listen --resource "$url" --event "$event_types" --follow >"$fifo" 2>/dev/null &
+  listener=$!
+  exec 3<"$fifo"
+  listening=true
+fi
+
+if $listening; then
+  printf '[pr-watch] watching %s, listening for events and reading it every %s seconds\n' "$url" "$fallback"
+else
+  printf '[pr-watch] watching %s, reading it every %s seconds\n' "$url" "$interval"
+fi
+
+while :; do
+  pass
+  if $listening; then
+    status=0
+    read -r -t "$fallback" -u 3 _ || status=$?
+    if [ "$status" -eq 0 ]; then
+      [ "$settle" -eq 0 ] || while read -r -t "$settle" -u 3 _; do :; done
+    elif [ "$status" -le 128 ]; then
+      listening=false
+      exec 3<&-
+      emit "the event stream ended, so $url is read every $interval seconds instead"
+    fi
+  else
+    sleep "$interval"
+  fi
+done

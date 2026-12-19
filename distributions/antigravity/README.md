@@ -4,6 +4,8 @@
 
 ## Installing
 
+### Antigravity
+
     git clone --depth 1 https://github.com/justinkek/pr-comments "${TMPDIR:-/tmp}/pr-comments-install"
     mv "${TMPDIR:-/tmp}/pr-comments-install/distributions/antigravity" "${TMPDIR:-/tmp}/pr-comments-install/pr-comments"
     agy plugin install "${TMPDIR:-/tmp}/pr-comments-install/pr-comments"
@@ -29,6 +31,8 @@ so the skills are all that reaches a session.
 
 ## Updating
 
+### Antigravity
+
     git clone --depth 1 https://github.com/justinkek/pr-comments "${TMPDIR:-/tmp}/pr-comments-install"
     mv "${TMPDIR:-/tmp}/pr-comments-install/distributions/antigravity" "${TMPDIR:-/tmp}/pr-comments-install/pr-comments"
     agy plugin uninstall pr-comments
@@ -48,6 +52,8 @@ conversation to be given the new copy.
 
 ## Trying a branch
 
+### Antigravity
+
 Install a branch or a tag in place of the released version by naming it on the
 clone, and otherwise following the install steps above:
 
@@ -58,6 +64,8 @@ Your settings live in `~/.pr-comments` and neither the install nor the update to
 them.
 
 ## Uninstalling
+
+### Antigravity
 
     agy plugin uninstall pr-comments
     rm -rf ~/.pr-comments
