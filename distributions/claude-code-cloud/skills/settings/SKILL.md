@@ -21,7 +21,7 @@ are the keys below without the `PR_COMMENTS_` they carry in the environment:
 | `PR_COMMENTS_UPDATE_CHECK` | `on` | asks once a day whether a newer version is out |
 | `PR_COMMENTS_UPDATE_CHECK_DAYS` | `1` | days between those asks |
 | `PR_COMMENTS_VERSION_SOURCE` | `https://raw.githubusercontent.com/justinkek/pr-comments/main/package.json` | where the update check reads the published version from |
-| `PR_COMMENTS_ANSWER_THREADS` | `on` | whether to write the reply in the thread and resolve it |
+| `PR_COMMENTS_ANSWER_THREADS` | `off` | whether to write the reply in the thread and resolve it once a thread's work is approved and done |
 
 `PR_COMMENTS_HOME` moves the settings file and the state under it together.
 
@@ -117,7 +117,7 @@ A list setting's variable holds the same JSON object the file holds for it.
 
 ## Note
 
-Rendered from pr-comments 0.2.0. Say that version when asked which one is
+Rendered from pr-comments 0.3.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

@@ -23,6 +23,9 @@ jobs:
       - name: The SDK's tests, against this plugin
         run: ../ai-plugin-sdk/tests/run-tests "$PWD"
 
+      - name: This plugin's own tests
+        run: tests/run-tests
+
       - name: The version moved, where an install receives the change
         if: github.event_name == 'pull_request'
         run: |

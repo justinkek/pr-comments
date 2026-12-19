@@ -12,35 +12,45 @@ acting on it.
   question, narrowed the ask or withdrawn it.
 - Label it as [Conventional Comments](https://conventionalcomments.org) does:
   `issue`, `todo`, `suggestion`, `question`, `nitpick`, `chore`, `praise`,
-  `thought` or `note`, with `blocking`, `non-blocking` or `if-minor`.
+  `thought` or `note`, with `blocking`, `non-blocking` or `if-minor`. What the
+  thread says about how much it matters is kept, and a question is blocking
+  only where its answer would force a change before the merge.
 - Write one line per thread before acting on it, carrying the label, the
   anchor, what the thread asks for, and one recommendation of four: fix it,
   reply and wait, answer it, or leave it.
+- Before a fix, write its likely root cause, the fix, how it could have been
+  caught before review, and what would keep it from coming back.
+- Work threads that share a root cause as one group, under one decision and
+  one suggested commit.
 
 ## The skill
 
 `/pr-comments-review-comments` lists the unresolved threads on a pull request,
 labelled and with a recommendation each, then works through them one at a
-time, asking before each change. It takes a pull request, or the one for the
-current branch.
+time, asking before each change and waiting before the next thread. It takes a
+pull request's number or URL, or reads the one for the current branch, in the
+repository the checkout belongs to.
 
 The listing is one read-only GraphQL call, because the REST API does not say
-whether a thread is resolved. Nothing is written to the pull request without
-being asked for.
+whether a thread is resolved. Review summaries and comments in the
+conversation are not threads and are not listed.
+
+As installed, nothing is written to the pull request: no reply, and no thread
+resolved. You resolve a thread from its link.
 
 ## Settings
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `ANSWER_THREADS` | `on` | whether to reply in the thread and resolve it, or only recommend |
+| `ANSWER_THREADS` | `off` | `on` replies in a thread and resolves it once you approved that thread and its work is done; `off` writes nothing to the pull request |
 
-Change it with `/pr-comments-settings`.
+Change it with `/pr-comments-settings`. Before 0.3.0 the default was `on`.
 
 ## What it costs
 
 | When | Tokens |
 | --- | --- |
-| A session starts | about 700 |
+| A session starts | about 1,000 |
 | Every prompt | 0 |
 | The skills listed in the menu, every session | about 115 |
 
