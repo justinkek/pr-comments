@@ -45,7 +45,6 @@ plugin_session_start_hooks() {
 plugin_shipped_as() {
   case "$1" in
     rules) printf '%s' rules ;;
-    scripts) printf '%s' scripts ;;
     *) printf '%s' "$1" ;;
   esac
 }

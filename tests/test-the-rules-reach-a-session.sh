@@ -97,5 +97,11 @@ assert "and drops the other one" "$?" "a session is told both"
 printf '%s' "$on$off" | grep --quiet --invert-match --fixed-strings 'answer-threads='
 assert "neither carries the tag itself" "$?" "a reader is shown the plumbing"
 
+printf '%s' "$on" | grep --quiet --fixed-strings 'Start any reply you do write with `[agent] `'
+assert "a reply starts with the agent marker" "$?" "a reply cannot be told from the person's own"
+
+printf '%s' "$on$off" | grep --quiet --ignore-case --fixed-strings 'watch'
+assert "and the rules need no watcher" "$(( $? == 0 ? 1 : 0 ))" "the rules name a watch that is another plugin's"
+
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]
